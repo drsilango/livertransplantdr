@@ -117,6 +117,16 @@ a:hover{color:var(--liver-2)}
   .topics a:nth-child(n){padding-left:0;border-left:0}
 }
 
+/* condition groups on the home page */
+.groups{border-top:1px solid var(--line)}
+.group{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px clamp(28px,5vw,72px);padding:28px 0;border-bottom:1px solid var(--line)}
+.group h3{color:var(--liver);margin-bottom:6px}
+.group p{color:var(--mute);font-size:16px;margin-bottom:10px}
+.group ul{columns:2;column-gap:32px;padding-left:1.1em}
+.group li{break-inside:avoid;margin-bottom:6px}
+.group li::marker{color:var(--liver)}
+@media(max-width:860px){.group{grid-template-columns:minmax(0,1fr)}.group ul{columns:1}}
+
 /* milestones */
 .marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:8px}
 .mark b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.4vw,42px);line-height:1.1;color:#fff}
