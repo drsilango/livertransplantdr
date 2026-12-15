@@ -58,6 +58,7 @@ a:hover{color:var(--liver-2)}
 .nav a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;padding:9px 11px;border-radius:8px}
 .nav a:hover{background:var(--sage)}
 .nav a[aria-current]{background:var(--sage);color:var(--liver)}
+.nav:lang(ta) a{font-size:14.5px;padding:9px 9px}
 .nav .lang{border:1px solid var(--line);margin-left:6px}
 @media(max-width:900px){
   .top .wrap{flex-wrap:wrap;gap:0;padding-block:8px}

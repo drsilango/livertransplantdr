@@ -20,8 +20,8 @@ NAV = {
     "en": [("lt", "Liver transplant", "/liver-transplant/"), ("cond", "Conditions", "/conditions/"),
            ("kids", "Children", "/children/"), ("mp", "Machine perfusion", "/machine-perfusion/"),
            ("about", "About", "/about/"), ("contact", "Contact", "/contact/")],
-    "ta": [("home", "முகப்பு", "/ta/"), ("lt", "கல்லீரல் மாற்று சிகிச்சை", "/ta/liver-transplant/"),
-           ("alf", "திடீர் கல்லீரல் செயலிழப்பு", "/ta/acute-liver-failure/"),
+    "ta": [("home", "முகப்பு", "/ta/"), ("lt", "கல்லீரல் மாற்று", "/ta/liver-transplant/"),
+           ("alf", "திடீர் செயலிழப்பு", "/ta/acute-liver-failure/"),
            ("kids", "குழந்தைகள்", "/ta/children/"), ("contact", "தொடர்பு", "/ta/contact/")],
 }
 T = {
