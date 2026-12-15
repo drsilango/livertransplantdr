@@ -200,6 +200,24 @@ def render(meta, body):
 </html>
 '''
 
+KEEP = ["Dr. Ilango Sethu", "Ilango Sethu", "டாக்டர் இளங்கோ சேது", "இளங்கோ சேதுவின்", "இளங்கோ சேது",
+        "Royal Care Superspecialty Hospital", "ராயல் கேர் சூப்பர் ஸ்பெஷாலிட்டி மருத்துவமனை", "ராயல் கேர்"]
+KEEP_RE = re.compile("|".join(re.escape(k) for k in sorted(KEEP, key=len, reverse=True)))
+
+def protect_names(doc):
+    """Wrap names in translate="no" so browser translation leaves them unchanged (text nodes in <body> only)."""
+    head, sep, body = doc.partition("<body>")
+    parts = re.split(r"(<[^>]+>)", body)
+    in_script = False
+    for i, p in enumerate(parts):
+        if p.startswith("<"):
+            if p.startswith("<script"): in_script = True
+            elif p.startswith("</script"): in_script = False
+            continue
+        if not in_script and p:
+            parts[i] = KEEP_RE.sub(lambda m: f'<span translate="no">{m.group(0)}</span>', p)
+    return head + sep + "".join(parts)
+
 def main():
     pages = []
     for root, _, files in os.walk(SRC):
@@ -210,7 +228,7 @@ def main():
     for meta, body in pages:
         out = os.path.join(OUT, meta["path"].strip("/"), "index.html") if meta["path"] != "/404" else os.path.join(OUT, "404.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        open(out, "w", encoding="utf-8").write(render(meta, body))
+        open(out, "w", encoding="utf-8").write(protect_names(render(meta, body)))
     shutil.copy(os.path.join(os.path.dirname(SRC), "site.css"), os.path.join(OUT, "site.css"))
     shutil.copy(os.path.join(os.path.dirname(SRC), "favicon.svg"), os.path.join(OUT, "favicon.svg"))
     today = datetime.date.today().isoformat()
