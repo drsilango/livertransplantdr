@@ -82,7 +82,7 @@ def footer(lang):
 <div class="cols">
 <div><h2>டாக்டர் இளங்கோ சேது</h2><p>துறைத் தலைவர், வயிற்று பல்லுறுப்பு மாற்று அறுவை சிகிச்சை<br>ராயல் கேர் சூப்பர் ஸ்பெஷாலிட்டி மருத்துவமனை, நீலாம்பூர், கோயம்புத்தூர்</p></div>
 <div><h3>பக்கங்கள்</h3><ul><li><a href="/ta/liver-transplant/">கல்லீரல் மாற்று சிகிச்சை</a></li><li><a href="/ta/acute-liver-failure/">திடீர் கல்லீரல் செயலிழப்பு</a></li><li><a href="/ta/children/">குழந்தைகளின் கல்லீரல் நோய்</a></li><li><a href="/ta/contact/">தொடர்பு</a></li></ul></div>
-<div><h3>தொடர்பு</h3><ul><li><a href="{wa('ta')}">வாட்ஸ்அப்: +91 94459 29523</a></li><li><a href="tel:+918056163851">தொலைபேசி: +91 80561 63851</a></li><li><a href="mailto:drsilango@gmail.com">drsilango@gmail.com</a></li><li>காலை 9 முதல் இரவு 7 வரை</li></ul></div>
+<div><h3>தொடர்பு</h3><ul><li><a href="{wa('ta')}">வாட்ஸ்அப்: +91 94459 29523</a></li><li><a href="tel:+919445929523">தொலைபேசி: +91 94459 29523</a></li><li><a href="mailto:drsilango@gmail.com">drsilango@gmail.com</a></li><li>காலை 9 முதல் இரவு 7 வரை</li></ul></div>
 <div><h3>English</h3><ul><li><a href="/" lang="en">English website</a></li></ul></div>
 </div>
 <p class="legal">இந்த இணையதளத்தில் உள்ள தகவல்கள் பொதுவான விழிப்புணர்வுக்காக மட்டுமே; மருத்துவரின் நேரடி ஆலோசனைக்கு மாற்றாகாது. © {datetime.date.today().year} டாக்டர் இளங்கோ சேது.</p>
@@ -92,14 +92,14 @@ def footer(lang):
 <div><h2>Dr. Ilango Sethu</h2><p>Head of the Department, Abdominal Multi-Organ Transplant Surgery<br>Royal Care Superspecialty Hospital, Neelambur, Coimbatore</p></div>
 <div><h3>Liver transplant</h3><ul><li><a href="/liver-transplant/">Our liver transplant work</a></li><li><a href="/machine-perfusion/">Machine perfusion</a></li><li><a href="/conditions/transplant-journey/">The transplant journey</a></li><li><a href="/conditions/living-donor/">Living liver donation</a></li><li><a href="/liver-transplant/#faq">Common questions</a></li></ul></div>
 <div><h3>Patient guides</h3><ul><li><a href="/conditions/cirrhosis/">Cirrhosis</a></li><li><a href="/conditions/acute-liver-failure/">Acute liver failure</a></li><li><a href="/conditions/liver-cancer/">Liver cancer</a></li><li><a href="/children/">Liver disease in children</a></li></ul></div>
-<div><h3>Contact</h3><ul><li><a href="{wa()}">WhatsApp +91 94459 29523</a></li><li><a href="tel:+918056163851">Phone +91 80561 63851</a></li><li><a href="mailto:drsilango@gmail.com">drsilango@gmail.com</a></li><li>9 am to 7 pm, except emergencies</li><li><a href="/ta/" lang="ta">தமிழில் படிக்க</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="{wa()}">WhatsApp +91 94459 29523</a></li><li><a href="tel:+919445929523">Phone +91 94459 29523</a></li><li><a href="mailto:drsilango@gmail.com">drsilango@gmail.com</a></li><li>9 am to 7 pm, except emergencies</li><li><a href="/ta/" lang="ta">தமிழில் படிக்க</a></li></ul></div>
 </div>
 <p class="legal">The information on this website is for general education and does not replace a consultation with a doctor. © {datetime.date.today().year} Dr. Ilango Sethu.</p>
 </div></footer>'''
 
 def bar(lang):
     t = T[lang]
-    return f'''<div class="bar" aria-label="Quick contact"><a class="btn wa" href="{wa(lang)}">{WA_ICON}{t["wa"]}</a><a class="btn line" href="tel:+918056163851">{PHONE_ICON}{t["call"]}</a></div>'''
+    return f'''<div class="bar" aria-label="Quick contact"><a class="btn wa" href="{wa(lang)}">{WA_ICON}{t["wa"]}</a><a class="btn line" href="tel:+919445929523">{PHONE_ICON}{t["call"]}</a></div>'''
 
 GUIDES = {
     "en": [("/conditions/cirrhosis/", "Cirrhosis and liver failure"), ("/conditions/acute-liver-failure/", "Acute liver failure"),
@@ -117,7 +117,7 @@ def aside(meta):
                     for h, n in GUIDES[group] if h != meta["path"])
     title = "For parents" if group == "kids" else "Patient guides"
     return f'''<aside class="aside">
-<div class="box"><h2>Send the reports first</h2><p class="small mute">WhatsApp the patient's name, age, town and reports. The team will tell you the next step.</p><a class="btn wa" href="{{{{WA}}}}">{{{{WA_ICON}}}}Message on WhatsApp</a><p class="small mute" style="margin-top:10px">Or call <a href="tel:+918056163851">+91 80561 63851</a>, 9 am to 7 pm</p></div>
+<div class="box"><h2>Send the reports first</h2><p class="small mute">WhatsApp the patient's name, age, town and reports. The team will tell you the next step.</p><a class="btn wa" href="{{{{WA}}}}">{{{{WA_ICON}}}}Message on WhatsApp</a><p class="small mute" style="margin-top:10px">Or call <a href="tel:+919445929523">+91 94459 29523</a>, 9 am to 7 pm</p></div>
 <div class="box"><h2>{title}</h2><ul>{items}</ul></div>
 </aside>'''
 
